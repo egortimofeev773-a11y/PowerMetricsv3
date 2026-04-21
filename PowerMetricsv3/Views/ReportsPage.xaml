@@ -1,0 +1,183 @@
+﻿<Page x:Class="PowerMetricsv3.Views.ReportsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      mc:Ignorable="d"
+      d:DesignHeight="900" d:DesignWidth="1280"
+      Title="ReportsPage">
+
+    <Grid>
+        <!-- Background gradient + top-left glow (consistent with MainWindow) -->
+        <Rectangle>
+            <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#FF0F0E1A" Offset="0"/>
+                    <GradientStop Color="#FF151225" Offset="0.55"/>
+                    <GradientStop Color="#FF0F0E1A" Offset="1"/>
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+
+        <Ellipse Width="900" Height="420" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-240,-220,0,0" Opacity="0.25" IsHitTestVisible="False">
+            <Ellipse.Fill>
+                <SolidColorBrush Color="#590DF2" />
+            </Ellipse.Fill>
+            <Ellipse.Effect>
+                <BlurEffect Radius="90" />
+            </Ellipse.Effect>
+        </Ellipse>
+
+        <!-- Page header -->
+        <StackPanel Margin="28" Orientation="Vertical">
+            <TextBlock Text="Отчёты" Style="{StaticResource PmTitleH1}" />
+            <TextBlock Text="Формирование и экспорт аналитических отчётов системы" Style="{StaticResource PmSubtitle}" Margin="0,6,0,18" />
+
+            <!-- Parameters panel -->
+            <Border Style="{StaticResource GlassPanelStyle}" CornerRadius="16" Padding="22" BorderThickness="1" BorderBrush="#251827" SnapsToDevicePixels="True">
+                <Border.Effect>
+                    <DropShadowEffect Color="#4D3B2CF0" BlurRadius="24" ShadowDepth="0" Opacity="0.14" />
+                </Border.Effect>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="16" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <materialDesign:PackIcon Kind="FileDocumentBoxMultiple" Width="18" Height="18" Foreground="{DynamicResource PmPrimaryBrush}" />
+                        <TextBlock Text="  Параметры формирования" FontWeight="Bold" Foreground="White" FontSize="15" VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <Grid Grid.Row="2" Margin="0,12,0,0" MinHeight="72">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="1.4*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Company -->
+                        <StackPanel Grid.Column="0" Orientation="Vertical">
+                            <TextBlock Text="Компания" Style="{StaticResource PmSmallLabel}" />
+                            <Border CornerRadius="12" Background="{DynamicResource PmSurfaceInputBrush}" Margin="0,6,12,0" Padding="6" Height="40">
+                                <ComboBox x:Name="CbCompany" Background="Transparent" BorderThickness="0" Foreground="White" VerticalAlignment="Center" />
+                            </Border>
+                        </StackPanel>
+
+                        <!-- Period -->
+                        <StackPanel Grid.Column="1" Orientation="Vertical">
+                            <TextBlock Text="Период" Style="{StaticResource PmSmallLabel}" />
+                            <Border CornerRadius="12" Background="{DynamicResource PmSurfaceInputBrush}" Margin="0,6,12,0" Padding="6" Height="40">
+                                <ComboBox x:Name="CbPeriod" Background="Transparent" BorderThickness="0" Foreground="White" VerticalAlignment="Center" />
+                            </Border>
+                        </StackPanel>
+                        <!-- Report type -->
+                        <StackPanel Grid.Column="2" Orientation="Vertical">
+                            <TextBlock Text="Тип отчёта" Style="{StaticResource PmSmallLabel}" />
+                            <Border CornerRadius="12" Background="{DynamicResource PmSurfaceInputBrush}" Margin="0,6,12,0" Padding="6" Height="40">
+                                <ComboBox x:Name="CbReportType" Background="Transparent" BorderThickness="0" Foreground="White" VerticalAlignment="Center" />
+                            </Border>
+                        </StackPanel>
+
+                        <!-- Format -->
+                        <StackPanel Grid.Column="3" Orientation="Vertical">
+                            <TextBlock Text="Формат экспорта" Style="{StaticResource PmSmallLabel}" />
+                            <StackPanel Orientation="Horizontal" Margin="0,6,12,0" VerticalAlignment="Center">
+                                <Border x:Name="PdfBorder" Width="72" Height="32" CornerRadius="12" Margin="0,0,8,0" Background="{DynamicResource PmPrimaryBrush}">
+                                    <Button x:Name="PdfButton" Background="Transparent" BorderThickness="0" Foreground="White" Content="PDF" Click="PdfButton_Click" />
+                                </Border>
+                                <Border x:Name="ExcelBorder" Width="72" Height="32" CornerRadius="12" Margin="0,0,8,0" Background="#141217" BorderBrush="#2A2730" BorderThickness="1">
+                                    <Button x:Name="ExcelButton" Background="Transparent" BorderThickness="0" Foreground="#C1BCCB" Content="EXCEL" Click="ExcelButton_Click" />
+                                </Border>
+                                <!-- WORD export removed as requested -->
+                            </StackPanel>
+                        </StackPanel>
+
+                    </Grid>
+
+                    <!-- Action button below inputs -->
+                    <StackPanel Grid.Row="3" Grid.ColumnSpan="5" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,12,0,0">
+                        <Button Style="{StaticResource PmPrimaryGradientButton}" Width="220" Height="44" Click="GenerateReport_Click">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <materialDesign:PackIcon Kind="Sparkles" Width="18" Height="18" />
+                                <TextBlock Text="Сформировать отчёт" Margin="12,0,0,0" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Main content: left list and right quick export -->
+            <Grid Margin="0,20,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="1*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Left: generated reports list -->
+                <StackPanel Grid.Column="0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Сформированные отчёты" Style="{StaticResource PmSectionHeader}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="Очистить историю" Foreground="{DynamicResource PmPrimaryBrush}" VerticalAlignment="Center" HorizontalAlignment="Right" Cursor="Hand" Margin="12,0,0,0" MouseLeftButtonUp="ClearHistory_Click"/>
+                    </Grid>
+
+                    <StackPanel x:Name="ReportsListPanel" Margin="0,12,0,0">
+                        <TextBlock x:Name="EmptyListText" Text="Нет сформированных отчётов. Выберите параметры и нажмите «Сформировать отчёт»." Foreground="#6B6B7B" FontSize="13" TextWrapping="Wrap" Margin="0,20,0,0" />
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Right: quick export and help -->
+                <StackPanel Grid.Column="2" Margin="0,0,0,0">
+                    <Border CornerRadius="12" Padding="12" Background="#B31E1B2E" BorderBrush="#4B2B6B" BorderThickness="1" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Быстрый экспорт" FontWeight="Bold" Foreground="White" />
+                            <TextBlock Text="Мгновенный экспорт актуальной финансовой отчётности за текущий месяц." Foreground="#B7B3C5" FontSize="12" Margin="0,6,0,10" TextWrapping="Wrap" />
+                            <StackPanel Orientation="Horizontal">
+                                <Button Style="{StaticResource PmPrimaryGradientButton}" Width="100" Height="36" HorizontalAlignment="Left" Click="QuickExportPdf_Click">
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                        <materialDesign:PackIcon Kind="FilePdfBox" Width="16" Height="16" />
+                                        <TextBlock Text="PDF" Margin="6,0,0,0" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Style="{StaticResource PmPrimaryGradientButton}" Width="100" Height="36" HorizontalAlignment="Left" Margin="8,0,0,0" Click="QuickExportExcel_Click">
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                        <materialDesign:PackIcon Kind="FileExcel" Width="16" Height="16" />
+                                        <TextBlock Text="Excel" Margin="6,0,0,0" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border CornerRadius="12" Padding="12" Background="#B31E1B2E" BorderBrush="#3A2A4A" BorderThickness="1" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Сравнение нормативов" FontWeight="Bold" Foreground="White" />
+                            <TextBlock Text="Сводная таблица отклонений от установленных KPI в формате Excel." Foreground="#B7B3C5" FontSize="12" Margin="0,6,0,10" TextWrapping="Wrap" />
+                            <Button Style="{StaticResource PmPrimaryGradientButton}" Width="160" Height="36" HorizontalAlignment="Left" Click="QuickExportComparison_Click">
+                                <TextBlock Text="Экспортировать" />
+                            </Button>
+                        </StackPanel>
+                    </Border>
+
+                    <Border CornerRadius="12" Padding="12" Background="#B31E1B2E" BorderBrush="#222" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="Нужна помощь?" FontWeight="Bold" Foreground="White" />
+                            <TextBlock Text="Ознакомьтесь с руководством по настройке автоматической рассылки отчётов." Foreground="#B7B3C5" FontSize="12" Margin="0,6,0,8" TextWrapping="Wrap" />
+                            <TextBlock Text="Перейти к справке →" Foreground="{DynamicResource PmPrimaryBrush}" Cursor="Hand" MouseLeftButtonUp="OpenHelp_Click" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </Grid>
+</Page>

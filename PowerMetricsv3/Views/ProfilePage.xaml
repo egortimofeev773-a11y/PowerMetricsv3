@@ -1,0 +1,479 @@
+﻿<Page x:Class="PowerMetricsv3.Views.ProfilePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:PowerMetricsv3.Views"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      mc:Ignorable="d" 
+      d:DesignHeight="900" d:DesignWidth="1280"
+      Title="ProfilePage">
+
+    <Grid Background="{StaticResource PmBackgroundDarkBrush}">
+        <Grid.Resources>
+            <!-- Top card hover animation -->
+            <Style x:Key="TopBlockStyle" TargetType="Border">
+                <Setter Property="Background" Value="#131018" />
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="Padding" Value="14" />
+                <Setter Property="SnapsToDevicePixels" Value="True" />
+                <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+                <Setter Property="RenderTransform">
+                    <Setter.Value>
+                        <ScaleTransform ScaleX="1" ScaleY="1" />
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <EventTrigger RoutedEvent="MouseEnter">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.02" Duration="0:0:0.18" />
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.02" Duration="0:0:0.18" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                    <EventTrigger RoutedEvent="MouseLeave">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.18" />
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.18" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- Bottom card highlight -->
+            <Style x:Key="BottomCardStyle" TargetType="Border">
+                <Setter Property="Background" Value="#151225" />
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="Padding" Value="14" />
+                <Setter Property="BorderBrush" Value="#0F0E1A" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="BorderBrush" Value="{DynamicResource PmPrimaryLightBrush}" />
+                        <Setter Property="Effect">
+                            <Setter.Value>
+                                <DropShadowEffect Color="#5B8B5CF6" BlurRadius="18" ShadowDepth="0" Opacity="0.22" />
+                            </Setter.Value>
+                        </Setter>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- Icon buttons styles -->
+            <Style x:Key="IconButtonBase" TargetType="Button">
+                <Setter Property="Width" Value="36" />
+                <Setter Property="Height" Value="36" />
+                <Setter Property="Background" Value="#1A1A29" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" CornerRadius="8">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="EyeButtonStyle" TargetType="Button" BasedOn="{StaticResource IconButtonBase}">
+                <Setter Property="Foreground" Value="#9CA3AF" />
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Foreground" Value="White" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="DeleteButtonStyle" TargetType="Button" BasedOn="{StaticResource IconButtonBase}">
+                <Setter Property="Foreground" Value="#9CA3AF" />
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Foreground" Value="#F87171" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- Edit Profile Button Style -->
+            <Style x:Key="EditProfileButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderBrush" Value="#D1D5DB" />
+                <Setter Property="BorderThickness" Value="1.5" />
+                <Setter Property="Padding" Value="12,8" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+                <Setter Property="RenderTransform">
+                    <Setter.Value>
+                        <ScaleTransform ScaleX="1" ScaleY="1" />
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" CornerRadius="10" 
+                                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                                    Padding="{TemplateBinding Padding}">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <materialDesign:PackIcon Kind="Pencil" Width="14" Height="14" Foreground="#D1D5DB" Margin="0,0,8,0" />
+                                    <TextBlock Text="Редактировать профиль" Foreground="#D1D5DB" FontSize="12" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <EventTrigger RoutedEvent="MouseEnter">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.05" Duration="0:0:0.2" />
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.05" Duration="0:0:0.2" />
+                                <ColorAnimation Storyboard.TargetProperty="BorderBrush.Color" To="#FFFFFF" Duration="0:0:0.2" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                    <EventTrigger RoutedEvent="MouseLeave">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.2" />
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.2" />
+                                <ColorAnimation Storyboard.TargetProperty="BorderBrush.Color" To="#D1D5DB" Duration="0:0:0.2" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </Style.Triggers>
+            </Style>
+        </Grid.Resources>
+
+        <!-- Background gradient + top-left glow (like in MainWindow) -->
+        <Grid>
+            <Rectangle>
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#FF0F0E1A" Offset="0"/>
+                        <GradientStop Color="#FF151225" Offset="0.55"/>
+                        <GradientStop Color="#FF0F0E1A" Offset="1"/>
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+
+            <Ellipse Width="900" Height="420" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-240,-220,0,0" Opacity="0.25" IsHitTestVisible="False">
+                <Ellipse.Fill>
+                    <SolidColorBrush Color="#590DF2" />
+                </Ellipse.Fill>
+                <Ellipse.Effect>
+                    <BlurEffect Radius="90" />
+                </Ellipse.Effect>
+            </Ellipse>
+        </Grid>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="28" Orientation="Vertical">
+                <TextBlock Text="Профиль" Style="{StaticResource PmTitleH1}" />
+                <TextBlock Text="Информация о пользователе и рабочие данные в системе PowerMetrics" Style="{StaticResource PmSubtitle}" Margin="0,6,0,18" />
+
+                <!-- Top profile block: two cards side by side -->
+                <Grid Margin="0,0,0,18">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- LEFT: Avatar + basic info -->
+                    <Border Grid.Column="0" Style="{StaticResource GlassPanelStyle}" CornerRadius="16" Padding="24,20">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#8B5CF6" BlurRadius="32" ShadowDepth="0" Opacity="0.3" />
+                        </Border.Effect>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Avatar with image support + change overlay -->
+                            <Grid Width="96" Height="96" VerticalAlignment="Center">
+                                <Border x:Name="AvatarBorder" Width="96" Height="96" CornerRadius="48" BorderBrush="#FFFFFF" BorderThickness="2" ClipToBounds="True">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#8B5CF6" Offset="0" />
+                                            <GradientStop Color="#6D28D9" Offset="1" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <Grid>
+                                        <TextBlock x:Name="AvatarInitials" Text="" FontSize="36" FontWeight="Bold" Foreground="White"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        <Ellipse x:Name="AvatarImageEllipse" Width="92" Height="92" Visibility="Collapsed">
+                                            <Ellipse.Fill>
+                                                <ImageBrush x:Name="AvatarImageBrush" Stretch="UniformToFill" />
+                                            </Ellipse.Fill>
+                                        </Ellipse>
+                                    </Grid>
+                                </Border>
+                                <!-- Camera overlay button -->
+                                <Border Width="30" Height="30" CornerRadius="15" Background="#E0131118" BorderBrush="#8B5CF6" BorderThickness="1.5"
+                                        HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,2,2" Cursor="Hand"
+                                        MouseLeftButtonUp="ChangeAvatar_Click" ToolTip="Изменить аватар">
+                                    <materialDesign:PackIcon Kind="CameraOutline" Width="15" Height="15" Foreground="#8B5CF6"
+                                                             HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Grid>
+
+                            <!-- User details -->
+                            <StackPanel Grid.Column="1" Margin="20,0,0,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="UserFullName" Text="—" FontSize="22" FontWeight="Bold" Foreground="White" />
+
+                                <StackPanel Orientation="Horizontal" Margin="0,8,0,0" VerticalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <materialDesign:PackIcon Kind="EmailOutline" Width="14" Height="14" Foreground="#9CA3AF" VerticalAlignment="Center" />
+                                        <TextBlock x:Name="UserPosition" Text="—" Foreground="#9CA3AF" Margin="8,0,0,0" />
+                                    </StackPanel>
+
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                                        <materialDesign:PackIcon Kind="Domain" Width="14" Height="14" Foreground="#9CA3AF" VerticalAlignment="Center" />
+                                        <TextBlock x:Name="UserRole" Text="—" Foreground="#9CA3AF" Margin="8,0,0,0" />
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <Border Background="Transparent" CornerRadius="12" Padding="8,6" Margin="0,12,0,0" HorizontalAlignment="Left" BorderBrush="#10B981" BorderThickness="1">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Ellipse Width="6" Height="6" Fill="#10B981" Margin="0,0,8,0" />
+                                        <TextBlock x:Name="LastActivity" Text="ПОСЛЕДНЯЯ АКТИВНОСТЬ: —" Foreground="#10B981" FontSize="11" FontWeight="Bold" />
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- RIGHT: Detailed info -->
+                    <Border Grid.Column="2" Style="{StaticResource GlassPanelStyle}" CornerRadius="16" Padding="24,20">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#8B5CF6" BlurRadius="24" ShadowDepth="0" Opacity="0.15" />
+                        </Border.Effect>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                                <materialDesign:PackIcon Kind="CardAccountDetailsOutline" Width="20" Height="20" Foreground="{DynamicResource PmPrimaryBrush}" VerticalAlignment="Center"/>
+                                <TextBlock Text="Детальная информация" FontSize="15" FontWeight="SemiBold" Foreground="White" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+
+                            <Grid Grid.Row="1" VerticalAlignment="Center">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Row 0, Col 0: Login -->
+                                <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,0,14">
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Kind="AccountOutline" Width="14" Height="14" Foreground="#6B7280" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Логин" Foreground="#6B7280" FontSize="11" FontWeight="SemiBold" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBlock x:Name="DetailLogin" Text="—" Foreground="White" FontSize="14" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                                </StackPanel>
+
+                                <!-- Row 0, Col 1: Role -->
+                                <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,0,14">
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Kind="ShieldCrownOutline" Width="14" Height="14" Foreground="#6B7280" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Роль в системе" Foreground="#6B7280" FontSize="11" FontWeight="SemiBold" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBlock x:Name="DetailRole" Text="—" Foreground="{DynamicResource PmPrimaryBrush}" FontSize="14" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                                </StackPanel>
+
+                                <!-- Row 1, Col 0: Registration date -->
+                                <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,0,14">
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Kind="CalendarOutline" Width="14" Height="14" Foreground="#6B7280" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Дата регистрации" Foreground="#6B7280" FontSize="11" FontWeight="SemiBold" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBlock x:Name="DetailCreatedAt" Text="—" Foreground="White" FontSize="14" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                                </StackPanel>
+
+                                <!-- Row 1, Col 1: Account status -->
+                                <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,0,0,14">
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Kind="CheckCircleOutline" Width="14" Height="14" Foreground="#6B7280" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Статус аккаунта" Foreground="#6B7280" FontSize="11" FontWeight="SemiBold" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                        <Ellipse x:Name="DetailStatusDot" Width="8" Height="8" Fill="#10B981" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="DetailStatus" Text="Активен" Foreground="#10B981" FontSize="14" FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <!-- Row 2, Col 0: Position -->
+                                <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,0,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Kind="BriefcaseOutline" Width="14" Height="14" Foreground="#6B7280" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Должность" Foreground="#6B7280" FontSize="11" FontWeight="SemiBold" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBlock x:Name="DetailPosition" Text="—" Foreground="White" FontSize="14" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                                </StackPanel>
+
+                                <!-- Row 2, Col 1: Last login -->
+                                <StackPanel Grid.Row="2" Grid.Column="1" Margin="0,0,0,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Kind="ClockOutline" Width="14" Height="14" Foreground="#6B7280" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Последний вход" Foreground="#6B7280" FontSize="11" FontWeight="SemiBold" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBlock x:Name="DetailLastSeen" Text="—" Foreground="White" FontSize="14" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <!-- Three top stat blocks with colored borders -->
+                <Grid Margin="0,0,0,18">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Block 1: Analyses Count (Purple) -->
+                    <Border Grid.Column="0" Background="#151225" CornerRadius="16" Padding="16" Margin="0,0,12,0" 
+                            BorderBrush="#8B5CF6" BorderThickness="2" SnapsToDevicePixels="True"
+                            RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform>
+                            <ScaleTransform ScaleX="1" ScaleY="1" />
+                        </Border.RenderTransform>
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Style.Triggers>
+                                    <EventTrigger RoutedEvent="MouseEnter">
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.02" Duration="0:0:0.18" />
+                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.02" Duration="0:0:0.18" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </EventTrigger>
+                                    <EventTrigger RoutedEvent="MouseLeave">
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.18" />
+                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.18" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </EventTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <StackPanel>
+                            <TextBlock Text="Количество анализов" Foreground="#9CA3AF" FontSize="12" />
+                            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                <TextBlock x:Name="AnalysisCount" Text="—" Foreground="White" FontSize="26" FontWeight="Bold" />
+                                <TextBlock x:Name="AnalysisTrend" Text="" Foreground="#10B981" FontSize="12" Margin="8,0,0,0" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Block 2: Reports Count (Cyan/Blue) -->
+                    <Border Grid.Column="1" Background="#151225" CornerRadius="16" Padding="16" Margin="0,0,12,0"
+                            BorderBrush="#06B6D4" BorderThickness="2" SnapsToDevicePixels="True"
+                            RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform>
+                            <ScaleTransform ScaleX="1" ScaleY="1" />
+                        </Border.RenderTransform>
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Style.Triggers>
+                                    <EventTrigger RoutedEvent="MouseEnter">
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.02" Duration="0:0:0.18" />
+                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.02" Duration="0:0:0.18" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </EventTrigger>
+                                    <EventTrigger RoutedEvent="MouseLeave">
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.18" />
+                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.18" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </EventTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <StackPanel>
+                            <TextBlock Text="Количество отчётов" Foreground="#9CA3AF" FontSize="12" />
+                            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                <TextBlock x:Name="ReportsCount" Text="—" Foreground="White" FontSize="26" FontWeight="Bold" />
+                                <TextBlock Text="за месяц" Foreground="#9CA3AF" FontSize="11" Margin="8,0,0,0" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Block 3: Last Analysis (Gray) -->
+                    <Border Grid.Column="2" Background="#151225" CornerRadius="16" Padding="16"
+                            BorderBrush="#6B7280" BorderThickness="2" SnapsToDevicePixels="True"
+                            RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform>
+                            <ScaleTransform ScaleX="1" ScaleY="1" />
+                        </Border.RenderTransform>
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Style.Triggers>
+                                    <EventTrigger RoutedEvent="MouseEnter">
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.02" Duration="0:0:0.18" />
+                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.02" Duration="0:0:0.18" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </EventTrigger>
+                                    <EventTrigger RoutedEvent="MouseLeave">
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.18" />
+                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.18" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </EventTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <StackPanel>
+                            <TextBlock Text="Последний анализ" Foreground="#9CA3AF" FontSize="12" />
+                            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                <TextBlock x:Name="LastAnalysisCompany" Foreground="White" FontSize="14" FontWeight="Bold" Text="—" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- My companies header -->
+                <Grid Margin="0,12,0,18">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Grid.Column="0" VerticalAlignment="Center">
+                        <materialDesign:PackIcon Kind="Domain" Foreground="{DynamicResource PmPrimaryBrush}" Width="24" Height="24" />
+                        <TextBlock Text="Мои компании" Style="{StaticResource PmSectionHeader}" Margin="12,0,0,0" FontSize="18" FontWeight="Bold" />
+                    </StackPanel>
+                </Grid>
+
+                <!-- Company cards (populated from code-behind) -->
+                <UniformGrid x:Name="CompanyCardsPanel" Columns="3" Rows="1" Margin="0,0,0,40" HorizontalAlignment="Stretch" />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

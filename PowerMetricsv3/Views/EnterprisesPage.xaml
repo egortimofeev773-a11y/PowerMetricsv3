@@ -1,0 +1,72 @@
+<Page x:Class="PowerMetricsv3.Views.EnterprisesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      Title="Предприятия"
+      UseLayoutRounding="True" SnapsToDevicePixels="True">
+
+    <Grid>
+        <!-- Background gradient + top-left glow -->
+        <Rectangle>
+            <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#FF0F0E1A" Offset="0"/>
+                    <GradientStop Color="#FF151225" Offset="0.55"/>
+                    <GradientStop Color="#FF0F0E1A" Offset="1"/>
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+        <Ellipse Width="900" Height="420" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-240,-220,0,0" Opacity="0.25" IsHitTestVisible="False">
+            <Ellipse.Fill><SolidColorBrush Color="#590DF2"/></Ellipse.Fill>
+            <Ellipse.Effect><BlurEffect Radius="90"/></Ellipse.Effect>
+        </Ellipse>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="28,26,28,40">
+
+                <!-- Header -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock FontSize="34" FontWeight="Black" Foreground="White">
+                            <Run Text="Предприятия "/>
+                            <Run Text="группы" Foreground="{DynamicResource PmPrimaryBrush}"/>
+                        </TextBlock>
+                        <TextBlock Text="Подробная информация о компаниях, входящих в группу предприятий" Style="{StaticResource PmSubtitle}" Margin="0,6,0,0"/>
+                    </StackPanel>
+
+                    <!-- Summary capsule -->
+                    <Border Grid.Column="1" Style="{StaticResource GlassPanelStyle}" CornerRadius="14" Padding="18,12" HorizontalAlignment="Right" BorderBrush="#251827" BorderThickness="1">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#4D3B2CF0" BlurRadius="24" ShadowDepth="0" Opacity="0.14"/>
+                        </Border.Effect>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <StackPanel Margin="0,0,24,0" VerticalAlignment="Center">
+                                <TextBlock Text="ПРЕДПРИЯТИЙ" Foreground="#9CA3AF" FontSize="10" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="TbTotalCompanies" Text="3" Foreground="White" FontSize="26" FontWeight="Bold" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <Border Width="1" Height="36" Background="#2E2839"/>
+                            <StackPanel Margin="24,0,24,0" VerticalAlignment="Center">
+                                <TextBlock Text="СОТРУДНИКОВ" Foreground="#9CA3AF" FontSize="10" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="TbTotalEmployees" Text="1 430" Foreground="White" FontSize="26" FontWeight="Bold" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <Border Width="1" Height="36" Background="#2E2839"/>
+                            <StackPanel Margin="24,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="ОТРАСЛЕЙ" Foreground="#9CA3AF" FontSize="10" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="TbTotalIndustries" Text="3" Foreground="White" FontSize="26" FontWeight="Bold" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Company cards container -->
+                <StackPanel x:Name="CompanyCardsPanel" Margin="0,24,0,0"/>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

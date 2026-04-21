@@ -1,0 +1,214 @@
+﻿<Page x:Class="PowerMetricsv3.Views.AdminPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      mc:Ignorable="d"
+      d:DesignHeight="900" d:DesignWidth="1280"
+      Title="AdminPage">
+
+    <Grid>
+        <!-- Background -->
+        <Rectangle>
+            <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#FF0F0E1A" Offset="0"/>
+                    <GradientStop Color="#FF151225" Offset="0.55"/>
+                    <GradientStop Color="#FF0F0E1A" Offset="1"/>
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+        <Ellipse Width="900" Height="420" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-240,-220,0,0" Opacity="0.25" IsHitTestVisible="False">
+            <Ellipse.Fill><SolidColorBrush Color="#590DF2"/></Ellipse.Fill>
+            <Ellipse.Effect><BlurEffect Radius="90"/></Ellipse.Effect>
+        </Ellipse>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="28,26,28,26">
+
+                <!-- Title -->
+                <TextBlock Text="Админ-панель" Style="{StaticResource PmTitleH1}"/>
+                <TextBlock Text="Управление пользователями системы" Style="{StaticResource PmSubtitle}" Margin="0,6,0,18"/>
+
+                <!-- ═══ Stat cards row ═══ -->
+                <Grid Margin="0,0,0,24">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="320"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Style="{StaticResource GlassPanelStyle}" Padding="20,16">
+                        <StackPanel>
+                            <TextBlock Text="Общее количество пользователей" Foreground="#FF9CA3AF" FontSize="12"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                <TextBlock x:Name="TbTotalUsers" Text="0" FontSize="32" FontWeight="Bold" Foreground="White"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="2" Style="{StaticResource GlassPanelStyle}" Padding="20,16">
+                        <StackPanel>
+                            <TextBlock Text="Активные пользователи" Foreground="#FF9CA3AF" FontSize="12"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                <TextBlock x:Name="TbActiveUsers" Text="0" FontSize="32" FontWeight="Bold" Foreground="White"/>
+                                <Border Background="#1A10B981" CornerRadius="6" Padding="8,4" Margin="12,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="ONLINE" FontSize="11" FontWeight="Bold" Foreground="#10B981"/>
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="4" Style="{StaticResource GlassPanelStyle}" Padding="20,16">
+                        <StackPanel>
+                            <TextBlock Text="Новые за месяц" Foreground="#FF9CA3AF" FontSize="12"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                <TextBlock x:Name="TbNewUsers" Text="0" FontSize="32" FontWeight="Bold" Foreground="White"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- ═══ Main content: left form + right table ═══ -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="320"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- ── Left: Add user form ── -->
+                    <StackPanel Grid.Column="0">
+                        <Border Style="{StaticResource GlassPanelStyle}" Padding="22">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,18">
+                                    <materialDesign:PackIcon Kind="AccountPlusOutline" Width="22" Height="22" Foreground="{DynamicResource PmPrimaryBrush}"/>
+                                    <TextBlock Text="  Добавить пользователя" FontWeight="Bold" Foreground="White" FontSize="16" VerticalAlignment="Center"/>
+                                </StackPanel>
+
+                                <!-- Полное имя -->
+                                <TextBlock Text="ПОЛНОЕ ИМЯ" Style="{StaticResource PmSmallLabel}" Margin="0,0,0,6"/>
+                                <Border CornerRadius="10" Background="{DynamicResource PmSurfaceInputBrush}" Padding="12,0" Height="40" Margin="0,0,0,14">
+                                    <TextBox x:Name="TbFullName" Background="Transparent" BorderThickness="0" Foreground="White" VerticalAlignment="Center" FontSize="13"
+                                             materialDesign:HintAssist.Hint="Иван Иванов" materialDesign:HintAssist.Foreground="#506975"/>
+                                </Border>
+
+                                <!-- Логин -->
+                                <TextBlock Text="ЛОГИН" Style="{StaticResource PmSmallLabel}" Margin="0,0,0,6"/>
+                                <Border CornerRadius="10" Background="{DynamicResource PmSurfaceInputBrush}" Padding="12,0" Height="40" Margin="0,0,0,14">
+                                    <TextBox x:Name="TbLogin" Background="Transparent" BorderThickness="0" Foreground="White" VerticalAlignment="Center" FontSize="13"
+                                             materialDesign:HintAssist.Hint="user_login" materialDesign:HintAssist.Foreground="#506975"/>
+                                </Border>
+
+                                <!-- Роль -->
+                                <TextBlock Text="РОЛЬ" Style="{StaticResource PmSmallLabel}" Margin="0,0,0,6"/>
+                                <Border CornerRadius="10" Background="{DynamicResource PmSurfaceInputBrush}" Padding="6,0" Height="40" Margin="0,0,0,14">
+                                    <ComboBox x:Name="CbRole" Background="Transparent" BorderThickness="0" Foreground="White" VerticalAlignment="Center" FontSize="13" SelectedIndex="0">
+                                        <ComboBoxItem Content="Администратор"/>
+                                        <ComboBoxItem Content="Аналитик"/>
+                                        <ComboBoxItem Content="Просмотр"/>
+                                    </ComboBox>
+                                </Border>
+
+                                <!-- Пароль -->
+                                <TextBlock Text="ПАРОЛЬ" Style="{StaticResource PmSmallLabel}" Margin="0,0,0,6"/>
+                                <Border CornerRadius="10" Background="{DynamicResource PmSurfaceInputBrush}" Padding="12,0" Height="40" Margin="0,0,0,20">
+                                    <PasswordBox x:Name="PbPassword" Background="Transparent" BorderThickness="0" Foreground="White" VerticalAlignment="Center" FontSize="13"/>
+                                </Border>
+
+                                <!-- Buttons -->
+                                <Button Style="{StaticResource PmPrimaryGradientButton}" Height="44" Click="CreateUser_Click">
+                                    <TextBlock Text="Создать пользователя" FontWeight="SemiBold"/>
+                                </Button>
+                                <Button Height="40" Margin="0,10,0,0" Background="#14FFFFFF" BorderThickness="0" Foreground="#FF9CA3AF" Cursor="Hand" Click="ClearForm_Click">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border CornerRadius="10" Background="#14FFFFFF" Padding="0,8">
+                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                    <TextBlock Text="Очистить" Foreground="#FF9CA3AF" FontWeight="SemiBold"/>
+                                </Button>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Info card -->
+                        <Border Style="{StaticResource GlassPanelStyle}" Margin="0,16,0,0" Padding="18">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                    <Border Width="32" Height="32" CornerRadius="8" Background="#1A8B5CF6">
+                                        <materialDesign:PackIcon Kind="ShieldLockOutline" Width="18" Height="18" Foreground="{DynamicResource PmPrimaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="  Права доступа" Foreground="White" FontWeight="Bold" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <TextBlock Text="Управление уровнями доступа пользователей позволяет гибко настраивать видимость метрик и аналитических отчётов." Foreground="#FF9CA3AF" FontSize="12" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- ── Right: Users table ── -->
+                    <Border Grid.Column="2" Style="{StaticResource GlassPanelStyle}" Padding="22">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Header + filter tabs -->
+                            <Grid Grid.Row="0" Margin="0,0,0,18">
+                                <TextBlock Text="Список пользователей" FontSize="18" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                    <Border x:Name="FilterAll" CornerRadius="8" Padding="14,6" Margin="0,0,4,0" Cursor="Hand" Background="{DynamicResource PmPrimaryBrush}" MouseLeftButtonUp="FilterAll_Click">
+                                        <TextBlock Text="Все" Foreground="White" FontSize="12" FontWeight="SemiBold"/>
+                                    </Border>
+                                    <Border x:Name="FilterAdmin" CornerRadius="8" Padding="14,6" Margin="0,0,4,0" Cursor="Hand" Background="#14FFFFFF" MouseLeftButtonUp="FilterAdmin_Click">
+                                        <TextBlock Text="Админы" Foreground="#FF9CA3AF" FontSize="12" FontWeight="SemiBold"/>
+                                    </Border>
+                                    <Border x:Name="FilterAnalyst" CornerRadius="8" Padding="14,6" Cursor="Hand" Background="#14FFFFFF" MouseLeftButtonUp="FilterAnalyst_Click">
+                                        <TextBlock Text="Аналитики" Foreground="#FF9CA3AF" FontSize="12" FontWeight="SemiBold"/>
+                                    </Border>
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- Column headers -->
+                            <Grid Grid.Row="1" Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2.2*"/>
+                                    <ColumnDefinition Width="1.6*"/>
+                                    <ColumnDefinition Width="1.2*"/>
+                                    <ColumnDefinition Width="0.8*"/>
+                                    <ColumnDefinition Width="1.2*"/>
+                                    <ColumnDefinition Width="0.8*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="ИМЯ" Style="{StaticResource PmSmallLabel}"/>
+                                <TextBlock Grid.Column="1" Text="ЛОГИН" Style="{StaticResource PmSmallLabel}"/>
+                                <TextBlock Grid.Column="2" Text="РОЛЬ" Style="{StaticResource PmSmallLabel}"/>
+                                <TextBlock Grid.Column="3" Text="СТАТУС" Style="{StaticResource PmSmallLabel}"/>
+                                <TextBlock Grid.Column="4" Text="РЕГИСТРАЦИЯ" Style="{StaticResource PmSmallLabel}"/>
+                                <TextBlock Grid.Column="5" Text="ДЕЙСТВИЯ" Style="{StaticResource PmSmallLabel}" HorizontalAlignment="Center"/>
+                            </Grid>
+
+                            <Border Grid.Row="2" Height="1" Background="#14FFFFFF" Margin="0,0,0,4"/>
+
+                            <!-- User rows -->
+                            <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" MaxHeight="420">
+                                <StackPanel x:Name="UsersListPanel"/>
+                            </ScrollViewer>
+
+                            <!-- Footer: count -->
+                            <Grid Grid.Row="4" Margin="0,14,0,0">
+                                <TextBlock x:Name="TbUsersCount" Text="" Foreground="#FF9CA3AF" FontSize="12" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

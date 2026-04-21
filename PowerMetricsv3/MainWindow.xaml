@@ -1,0 +1,795 @@
+﻿<Window x:Class="PowerMetricsv3.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:conv="clr-namespace:PowerMetricsv3.Converters"
+        mc:Ignorable="d"
+        Title="PowerMetrics — Главная"
+        Width="1440" Height="900"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterScreen"
+        Icon="pack://application:,,,/Assets/app.ico"
+        Background="{StaticResource PmBackgroundDarkBrush}"
+        Foreground="{StaticResource PmTextPrimaryBrush}"
+        SnapsToDevicePixels="True"
+        UseLayoutRounding="True">
+
+    <Window.Resources>
+        <conv:CardIconBackgroundConverter x:Key="CardIconBackgroundConverter" />
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header (custom title bar) -->
+        <Border Grid.Row="0" Background="#CC131118" BorderBrush="#FF2E2839" BorderThickness="0,0,0,1">
+            <Grid Margin="12,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0" x:Name="HeaderMenuButton" Click="MenuToggleButton_Click" Style="{StaticResource PmIconButton}" ToolTip="Меню">
+                    <materialDesign:PackIcon Kind="Menu" Width="22" Height="22" Foreground="#FF9CA3AF"/>
+                </Button>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0,0,0">
+                    <Viewbox Width="18" Height="18" Margin="0,0,10,0">
+                        <materialDesign:PackIcon Kind="RhombusSplit" Foreground="{DynamicResource PmPrimaryBrush}"/>
+                    </Viewbox>
+                    <TextBlock Text="PowerMetrics" FontSize="16" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+                    <Border Width="1" Height="16" Background="#FF2E2839" Margin="0,0,12,0"/>
+                    <TextBlock x:Name="HeaderPageTitle" Text="Главная" FontSize="12" FontWeight="SemiBold" Foreground="#FF9CA3AF" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,2,0">
+                    <!-- custom window controls -->
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+                        <Button Width="36" Height="28" Click="MinimizeButton_Click" Style="{StaticResource PmIconButton}" ToolTip="Свернуть">
+                            <TextBlock Text="—" FontSize="14" Foreground="#FF9CA3AF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Button>
+                        <Button Width="36" Height="28" Click="MaximizeButton_Click" Style="{StaticResource PmIconButton}" ToolTip="Развернуть">
+                            <TextBlock Text="▢" FontSize="12" Foreground="#FF9CA3AF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Button>
+                        <Button Width="36" Height="28" Click="CloseButton_Click" Style="{StaticResource PmIconButton}" ToolTip="Закрыть">
+                            <TextBlock Text="✕" FontSize="12" Foreground="#FFF37474" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Body -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Sidebar -->
+                <Border Grid.Column="0" x:Name="SidebarBorder" Width="72" ClipToBounds="True" Background="#FF131118" BorderBrush="#FF2E2839" BorderThickness="0,0,1,0">
+                    <Grid Margin="0,18,0,18">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <!-- Top items -->
+                        <StackPanel Grid.Row="0" x:Name="SidebarItemsPanel" Orientation="Vertical" HorizontalAlignment="Stretch">
+                            <StackPanel Orientation="Horizontal" Margin="8,6" VerticalAlignment="Center">
+                                <Button Width="44" Height="44" Style="{StaticResource PmIconButton}" ToolTip="Главная" Background="#1A590DF2" Click="SidebarButton_Click">
+                                    <materialDesign:PackIcon Kind="ViewDashboardOutline" Foreground="{DynamicResource PmPrimaryBrush}" Width="22" Height="22"/>
+                                </Button>
+                                <TextBlock Tag="SidebarLabel" Text="Главная" Foreground="White" Cursor="Hand" VerticalAlignment="Center" Margin="12,0,0,0" Opacity="0" RenderTransformOrigin="0,0.5" MouseLeftButtonUp="SidebarLabel_Click">
+                                    <TextBlock.RenderTransform>
+                                        <TranslateTransform X="10" />
+                                    </TextBlock.RenderTransform>
+                                </TextBlock>
+                            </StackPanel>
+
+                            <Border Height="1" Margin="12,8" Background="#FF2E2839" />
+
+                            <StackPanel Orientation="Horizontal" Margin="8,6" VerticalAlignment="Center">
+                                <Button Width="44" Height="44" Style="{StaticResource PmIconButton}" ToolTip="Профиль" Click="SidebarButton_Click">
+                                    <materialDesign:PackIcon Kind="AccountOutline" Foreground="#FF9CA3AF" Width="22" Height="22"/>
+                                </Button>
+                                <TextBlock Tag="SidebarLabel" Text="Профиль" Foreground="White" Cursor="Hand" VerticalAlignment="Center" Margin="12,0,0,0" Opacity="0" RenderTransformOrigin="0,0.5" MouseLeftButtonUp="SidebarLabel_Click">
+                                    <TextBlock.RenderTransform>
+                                        <TranslateTransform X="10" />
+                                    </TextBlock.RenderTransform>
+                                </TextBlock>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Margin="8,6" VerticalAlignment="Center">
+                                <Button Width="44" Height="44" Style="{StaticResource PmIconButton}" ToolTip="Ввод данных" Click="SidebarButton_Click">
+                                    <materialDesign:PackIcon Kind="DatabaseEditOutline" Foreground="#FF9CA3AF" Width="22" Height="22"/>
+                                </Button>
+                                <TextBlock Tag="SidebarLabel" Text="Ввод данных" Foreground="White" Cursor="Hand" VerticalAlignment="Center" Margin="12,0,0,0" Opacity="0" RenderTransformOrigin="0,0.5" MouseLeftButtonUp="SidebarLabel_Click">
+                                    <TextBlock.RenderTransform>
+                                        <TranslateTransform X="10" />
+                                    </TextBlock.RenderTransform>
+                                </TextBlock>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Margin="8,6" VerticalAlignment="Center">
+                                <Button Width="44" Height="44" Style="{StaticResource PmIconButton}" ToolTip="Сообщения" Click="SidebarButton_Click">
+                                    <materialDesign:PackIcon Kind="MessageTextOutline" Foreground="#FF9CA3AF" Width="22" Height="22"/>
+                                </Button>
+                                <TextBlock Tag="SidebarLabel" Text="Сообщения" Foreground="White" Cursor="Hand" VerticalAlignment="Center" Margin="12,0,0,0" Opacity="0" RenderTransformOrigin="0,0.5" MouseLeftButtonUp="SidebarLabel_Click">
+                                    <TextBlock.RenderTransform>
+                                        <TranslateTransform X="10" />
+                                    </TextBlock.RenderTransform>
+                                </TextBlock>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Margin="8,6" VerticalAlignment="Center">
+                                <Button Width="44" Height="44" Style="{StaticResource PmIconButton}" ToolTip="Справка" Click="SidebarButton_Click">
+                                    <materialDesign:PackIcon Kind="HelpCircleOutline" Foreground="#FF9CA3AF" Width="22" Height="22"/>
+                                </Button>
+                                <TextBlock Tag="SidebarLabel" Text="Справка" Foreground="White" Cursor="Hand" VerticalAlignment="Center" Margin="12,0,0,0" Opacity="0" RenderTransformOrigin="0,0.5" MouseLeftButtonUp="SidebarLabel_Click">
+                                    <TextBlock.RenderTransform>
+                                        <TranslateTransform X="10" />
+                                    </TextBlock.RenderTransform>
+                                </TextBlock>
+                            </StackPanel>
+
+                            <Border x:Name="AdminSeparator" Height="1" Margin="12,8" Background="#FF2E2839" Visibility="Collapsed" />
+
+                            <StackPanel x:Name="AdminSidebarItem" Orientation="Horizontal" Margin="8,6" VerticalAlignment="Center" Visibility="Collapsed">
+                                <Button Width="44" Height="44" Style="{StaticResource PmIconButton}" ToolTip="Админ-панель" Click="SidebarButton_Click">
+                                    <materialDesign:PackIcon Kind="ShieldCrownOutline" Foreground="#FF9CA3AF" Width="22" Height="22"/>
+                                </Button>
+                                <TextBlock Tag="SidebarLabel" Text="Админ-панель" Foreground="White" Cursor="Hand" VerticalAlignment="Center" Margin="12,0,0,0" Opacity="0" RenderTransformOrigin="0,0.5" MouseLeftButtonUp="SidebarLabel_Click">
+                                    <TextBlock.RenderTransform>
+                                        <TranslateTransform X="10" />
+                                    </TextBlock.RenderTransform>
+                                </TextBlock>
+                            </StackPanel>
+
+                            <StackPanel x:Name="EnterprisesSidebarItem" Orientation="Horizontal" Margin="8,6" VerticalAlignment="Center" Visibility="Collapsed">
+                                <Button Width="44" Height="44" Style="{StaticResource PmIconButton}" ToolTip="Предприятия" Click="SidebarButton_Click">
+                                    <materialDesign:PackIcon Kind="OfficeBuildingOutline" Foreground="#FF9CA3AF" Width="22" Height="22"/>
+                                </Button>
+                                <TextBlock Tag="SidebarLabel" Text="Предприятия" Foreground="White" Cursor="Hand" VerticalAlignment="Center" Margin="12,0,0,0" Opacity="0" RenderTransformOrigin="0,0.5" MouseLeftButtonUp="SidebarLabel_Click">
+                                    <TextBlock.RenderTransform>
+                                        <TranslateTransform X="10" />
+                                    </TextBlock.RenderTransform>
+                                </TextBlock>
+                            </StackPanel>
+
+                            <StackPanel x:Name="AuditLogSidebarItem" Orientation="Horizontal" Margin="8,6" VerticalAlignment="Center" Visibility="Collapsed">
+                                <Button Width="44" Height="44" Style="{StaticResource PmIconButton}" ToolTip="Журнал действий" Click="SidebarButton_Click">
+                                    <materialDesign:PackIcon Kind="FormatListBulleted" Foreground="#FF9CA3AF" Width="22" Height="22"/>
+                                </Button>
+                                <TextBlock Tag="SidebarLabel" Text="Журнал действий" Foreground="White" Cursor="Hand" VerticalAlignment="Center" Margin="12,0,0,0" Opacity="0" RenderTransformOrigin="0,0.5" MouseLeftButtonUp="SidebarLabel_Click">
+                                    <TextBlock.RenderTransform>
+                                        <TranslateTransform X="10" />
+                                    </TextBlock.RenderTransform>
+                                </TextBlock>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Bottom: Exit (restored) -->
+                        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="8,6" VerticalAlignment="Bottom">
+                            <Button x:Name="ExitButton" Width="44" Height="44" Style="{StaticResource PmIconButton}" ToolTip="Выход" Click="ExitButton_Click" ClickMode="Release">
+                                <materialDesign:PackIcon Kind="LogoutVariant" Foreground="#FF9CA3AF" Width="22" Height="22"/>
+                            </Button>
+                            <TextBlock Tag="SidebarLabel" Text="Выход" Foreground="White" Cursor="Hand" VerticalAlignment="Center" Margin="12,0,0,0" Opacity="0" RenderTransformOrigin="0,0.5" MouseLeftButtonUp="SidebarLabel_Click">
+                                <TextBlock.RenderTransform>
+                                    <TranslateTransform X="10" />
+                                </TextBlock.RenderTransform>
+                            </TextBlock>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+            <!-- Main content -->
+            <Grid Grid.Column="1">
+                <Grid>
+                    <Rectangle>
+                        <Rectangle.Fill>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#FF0F0E1A" Offset="0"/>
+                                <GradientStop Color="#FF151225" Offset="0.55"/>
+                                <GradientStop Color="#FF0F0E1A" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Rectangle.Fill>
+                    </Rectangle>
+                    <Ellipse Width="900" Height="420" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-240,-220,0,0" Opacity="0.25" IsHitTestVisible="False">
+                        <Ellipse.Fill>
+                            <SolidColorBrush Color="#590DF2"/>
+                        </Ellipse.Fill>
+                        <Ellipse.Effect>
+                            <BlurEffect Radius="90"/>
+                        </Ellipse.Effect>
+                    </Ellipse>
+                </Grid>
+
+                <Grid>
+                    <ScrollViewer x:Name="MainScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Margin="28,26,28,26">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="320" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Style="{StaticResource PmTitleH1}" Text="Общий финансовый обзор предприятия"/>
+                                <TextBlock x:Name="DashSubtitle" Style="{StaticResource PmSubtitle}" Margin="0,6,0,0" Text=""/>
+                            </StackPanel>
+
+                            <!-- Minimal profile block aligned to the right of the page title -->
+                            <Border Grid.Column="1" Background="Transparent" HorizontalAlignment="Right" VerticalAlignment="Center" Width="260">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                    <Border Width="52" Height="52" CornerRadius="26" Background="{DynamicResource PmSurfaceDarkBrush}" BorderBrush="#1AFFFFFF" BorderThickness="1" VerticalAlignment="Center" ClipToBounds="True">
+                                        <Grid>
+                                            <TextBlock x:Name="DashUserAvatar" Text="?" Foreground="#FF9CA3AF" VerticalAlignment="Center" HorizontalAlignment="Center" FontWeight="Bold" FontSize="16"/>
+                                            <Ellipse x:Name="DashAvatarImageEllipse" Width="50" Height="50" Visibility="Collapsed">
+                                                <Ellipse.Fill>
+                                                    <ImageBrush x:Name="DashAvatarImageBrush" Stretch="UniformToFill" />
+                                                </Ellipse.Fill>
+                                            </Ellipse>
+                                        </Grid>
+                                    </Border>
+
+                                    <StackPanel Orientation="Vertical" Margin="12,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="DashUserName" Text="" Foreground="White" FontWeight="SemiBold" FontSize="14"/>
+                                        <TextBlock x:Name="DashUserRole" Text="" Foreground="{DynamicResource PmPrimaryBrush}" FontSize="12" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <!-- Summary Card -->
+                        <Border Style="{StaticResource GlassPanelStyle}" Margin="0,18,0,0" Padding="0" BorderBrush="{DynamicResource PmPrimaryBrush}" BorderThickness="1">
+                            <Grid>
+                                <!-- decorative sparkline area (background) -->
+                                <Canvas IsHitTestVisible="False" Opacity="0.18">
+                                    <Path Fill="#7C3AED" Opacity="0.35" Data="M0,250 C150,240 300,100 450,150 C600,200 750,50 900,120 C1050,190 1200,80 1200,80 V300 H0 Z"/>
+                                    <Path Stroke="#7C3AED" StrokeThickness="2" Opacity="0.55" Data="M0,250 C150,240 300,100 450,150 C600,200 750,50 900,120 C1050,190 1200,80 1200,80"/>
+                                </Canvas>
+
+                                <Grid Margin="22">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="320"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Left content -->
+                                    <StackPanel Grid.Column="0" Orientation="Vertical">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Top" Margin="0,0,0,12">
+                                            <Border Width="36" Height="36" CornerRadius="10" Background="#1A590DF2" BorderBrush="#1AFFFFFF" BorderThickness="1" Margin="0,-6,0,0" VerticalAlignment="Top">
+                                                <Viewbox Margin="6">
+                                                    <materialDesign:PackIcon Kind="ChartBoxOutline" Foreground="{DynamicResource PmPrimaryBrush}"/>
+                                                </Viewbox>
+                                            </Border>
+                                            <TextBlock Margin="12,0,0,0" Text="Комплексная оценка финансово-экономического состояния" FontSize="18" FontWeight="Bold" Foreground="White" TextWrapping="Wrap"/>
+                                        </StackPanel>
+
+                                        <Grid Margin="0,4,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <StackPanel Grid.Column="0">
+                                                <TextBlock Text="ИНДЕКС" Style="{StaticResource PmSmallLabel}"/>
+                                                <TextBlock x:Name="DashIndex" Text="—" Margin="0,6,0,0" FontSize="36" FontWeight="Bold" Foreground="White"/>
+                                                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                                    <materialDesign:PackIcon x:Name="DashTrendIcon" Kind="TrendingUp" Width="16" Height="16" Foreground="#FF10B981"/>
+                                                    <TextBlock x:Name="DashIndexChange" Text="" Margin="6,0,0,0" FontSize="12" FontWeight="SemiBold" Foreground="#FF10B981"/>
+                                                </StackPanel>
+                                            </StackPanel>
+
+                                            <StackPanel Grid.Column="1">
+                                                <TextBlock Text="СТАТУС" Style="{StaticResource PmSmallLabel}"/>
+                                                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                                    <Ellipse x:Name="DashStatusDot" Width="8" Height="8" Fill="#FF10B981">
+                                                        <Ellipse.Effect>
+                                                            <DropShadowEffect BlurRadius="8" ShadowDepth="0" Opacity="0.45" Color="#10B981"/>
+                                                        </Ellipse.Effect>
+                                                    </Ellipse>
+                                                    <TextBlock x:Name="DashStatus" Text="" Margin="8,0,0,0" Foreground="White" FontWeight="SemiBold"/>
+                                                </StackPanel>
+                                            </StackPanel>
+
+                                            <StackPanel Grid.Column="2">
+                                                <TextBlock Text="РИСК" Style="{StaticResource PmSmallLabel}"/>
+                                                <TextBlock x:Name="DashRisk" Text="" Margin="0,8,0,0" Foreground="#FFF59E0B" FontWeight="SemiBold"/>
+                                            </StackPanel>
+
+                                            <StackPanel Grid.Column="3">
+                                                <TextBlock Text="COMPLIANCE" Style="{StaticResource PmSmallLabel}"/>
+                                                <TextBlock x:Name="DashCompliance" Text="" Margin="0,8,0,0" Foreground="White" FontWeight="SemiBold"/>
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <Border Background="#801E1B2E" BorderBrush="#1AFFFFFF" BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,18,0,0" MaxWidth="640" HorizontalAlignment="Left">
+                                            <TextBlock x:Name="DashRecommendation" Text="" Foreground="#FFD1D5DB" TextWrapping="Wrap"/>
+                                        </Border>
+
+                                        <Button Style="{StaticResource PmPrimaryGradientButton}" Margin="0,20,0,0" HorizontalAlignment="Left" Padding="20,0" Visibility="Hidden">
+                                            <Grid VerticalAlignment="Center" HorizontalAlignment="Center">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="Перейти к детальному анализу" Margin="10,0,6,0" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" TextAlignment="Center" MaxWidth="220" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                                <materialDesign:PackIcon Kind="ArrowRight" Width="24" Height="16" Foreground="White" Grid.ColumnSpan="2" Margin="210,2,10,0"/>
+                                            </Grid>
+                                        </Button>
+                                    </StackPanel>
+
+                                    <!-- Right panel with circular chart -->
+                                    <Border Grid.Column="1" BorderBrush="#1AFFFFFF" BorderThickness="1,0,0,0" Padding="22,0,0,0">
+                                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <Grid Width="180" Height="180">
+                                                <Ellipse Stroke="#14FFFFFF" StrokeThickness="10"/>
+                                                <Path x:Name="ProgressArc" Stroke="{DynamicResource PmPrimaryBrush}" StrokeThickness="10" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Fill="Transparent" />
+                                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                    <TextBlock x:Name="PctText" Text="78%" FontSize="34" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                                                    <TextBlock Text="ЭФФЕКТИВНОСТЬ" Margin="0,6,0,0" FontSize="10" FontWeight="SemiBold" Foreground="#FF9CA3AF" HorizontalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Grid>
+                                            <StackPanel Orientation="Horizontal" Margin="0,14,0,0" HorizontalAlignment="Center">
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,16,0">
+                                                    <Border Width="8" Height="8" CornerRadius="4" Background="{DynamicResource PmPrimaryBrush}" Margin="0,0,6,0"/>
+                                                    <TextBlock Text="Текущая" FontSize="11" Foreground="#FF9CA3AF"/>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Border Width="8" Height="8" CornerRadius="4" Background="#14FFFFFF" Margin="0,0,6,0"/>
+                                                    <TextBlock Text="Целевая" FontSize="11" Foreground="#FF9CA3AF"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </Grid>
+                        </Border>
+
+                        <!-- Modules -->
+                        <StackPanel Margin="0,40,0,0">
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                                <materialDesign:PackIcon Kind="ViewGridOutline" Width="20" Height="20" Foreground="{DynamicResource PmPrimaryBrush}" Margin="0,0,10,0"/>
+                                <TextBlock Style="{StaticResource PmSectionHeader}" Text="Функциональные модули"/>
+                            </StackPanel>
+
+                            <UniformGrid Columns="3" Rows="2">
+                                <!-- Six cards: each card has an icon wrapper and bottom tags -->
+                                <Border x:Name="Card1" Style="{StaticResource GlassCardStyle}" Cursor="Hand" MouseLeftButtonUp="Card1_Click">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+
+                                        <Grid Grid.Row="0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <Border>
+                                                <Border.Style>
+                                                    <Style TargetType="Border" BasedOn="{StaticResource CardIconWrapper}">
+                                                        <Setter Property="BorderBrush" Value="#223B82F6"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Card1}" Value="True">
+                                                                <Setter Property="BorderBrush" Value="#60A5FA"/>
+                                                                <Setter Property="Effect" Value="{DynamicResource PmGlowPrimarySoft}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Border.Style>
+                                                <materialDesign:PackIcon Kind="ChartLine" Width="20" Height="20" Foreground="#3B82F6" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+
+                                            <materialDesign:PackIcon Grid.Column="1" Kind="OpenInNew" Width="18" Height="18" HorizontalAlignment="Right" VerticalAlignment="Top">
+                                                <materialDesign:PackIcon.Style>
+                                                    <Style TargetType="materialDesign:PackIcon">
+                                                        <Setter Property="Foreground" Value="#506975"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Card1}" Value="True">
+                                                                <Setter Property="Foreground" Value="{DynamicResource PmPrimaryBrush}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </materialDesign:PackIcon.Style>
+                                            </materialDesign:PackIcon>
+                                        </Grid>
+
+                                        <Grid Grid.Row="1" Margin="0,10,0,0">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="*" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+
+                                            <StackPanel Grid.Row="0" Margin="0,0,0,12">
+                                                <TextBlock Text="Показатели" Margin="0,0,0,6" FontSize="16" FontWeight="Bold" Foreground="White"/>
+                                                <TextBlock Text="Детальный анализ сырых метрик и операционных данных в реальном времени." FontSize="12" Foreground="#FF9CA3AF" TextWrapping="Wrap"/>
+                                            </StackPanel>
+
+                                            <Border Grid.Row="2" BorderThickness="0,1,0,0" BorderBrush="#14FFFFFF" Padding="0,12,0,0">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Border Style="{StaticResource PmTag}">
+                                                        <TextBlock Text="KPI" Foreground="#FF9CA3AF" FontSize="11"/>
+                                                    </Border>
+                                                    <Border Style="{StaticResource PmTag}">
+                                                        <TextBlock Text="Дашборды" Foreground="#FF9CA3AF" FontSize="11"/>
+                                                    </Border>
+                                                </StackPanel>
+                                            </Border>
+                                        </Grid>
+                                    </Grid>
+                                </Border>
+
+                                <Border x:Name="Card2" Style="{StaticResource GlassCardStyle}" Cursor="Hand" MouseLeftButtonUp="Card2_Click">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+
+                                        <Grid Grid.Row="0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <Border>
+                                                <Border.Style>
+                                                    <Style TargetType="Border" BasedOn="{StaticResource CardIconWrapper}">
+                                                        <Setter Property="BorderBrush" Value="#22A855F7"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Card2}" Value="True">
+                                                                <Setter Property="BorderBrush" Value="#C78BFF"/>
+                                                                <Setter Property="Effect" Value="{DynamicResource PmGlowPrimarySoft}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Border.Style>
+                                                <materialDesign:PackIcon Kind="FileDocumentOutline" Width="20" Height="20" Foreground="#A855F7" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+
+                                            <materialDesign:PackIcon Grid.Column="1" Kind="OpenInNew" Width="18" Height="18" HorizontalAlignment="Right" VerticalAlignment="Top">
+                                                <materialDesign:PackIcon.Style>
+                                                    <Style TargetType="materialDesign:PackIcon">
+                                                        <Setter Property="Foreground" Value="#506975"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Card2}" Value="True">
+                                                                <Setter Property="Foreground" Value="{DynamicResource PmPrimaryBrush}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </materialDesign:PackIcon.Style>
+                                            </materialDesign:PackIcon>
+                                        </Grid>
+
+                                        <Grid Grid.Row="1" Margin="0,10,0,0">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="*" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+
+                                            <StackPanel Grid.Row="0" Margin="0,0,0,12">
+                                                <TextBlock Text="Отчёты" Margin="0,0,0,6" FontSize="16" FontWeight="Bold" Foreground="White"/>
+                                                <TextBlock Text="Генерация бухгалтерской и управленческой отчетности (PDF, Excel)." FontSize="12" Foreground="#FF9CA3AF" TextWrapping="Wrap"/>
+                                            </StackPanel>
+
+                                            <Border Grid.Row="2" BorderThickness="0,1,0,0" BorderBrush="#14FFFFFF" Padding="0,12,0,0">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Border Style="{StaticResource PmTag}">
+                                                        <TextBlock Text="Баланс" Foreground="#FF9CA3AF" FontSize="11"/>
+                                                    </Border>
+                                                    <Border Style="{StaticResource PmTag}">
+                                                        <TextBlock Text="ОпУ" Foreground="#FF9CA3AF" FontSize="11"/>
+                                                    </Border>
+                                                </StackPanel>
+                                            </Border>
+                                        </Grid>
+                                    </Grid>
+                                </Border>
+
+                                <Border x:Name="Card3" Style="{StaticResource GlassCardStyle}" Cursor="Hand" MouseLeftButtonUp="Card3_Click">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+
+                                        <Grid Grid.Row="0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <Border>
+                                                <Border.Style>
+                                                    <Style TargetType="Border" BasedOn="{StaticResource CardIconWrapper}">
+                                                        <Setter Property="BorderBrush" Value="#22F59E0B"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Card3}" Value="True">
+                                                                <Setter Property="BorderBrush" Value="#FBBF24"/>
+                                                                <Setter Property="Effect" Value="{DynamicResource PmGlowPrimarySoft}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Border.Style>
+                                                <materialDesign:PackIcon Kind="TrendingUp" Width="20" Height="20" Foreground="#F59E0B" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+
+                                            <materialDesign:PackIcon Grid.Column="1" Kind="OpenInNew" Width="18" Height="18" HorizontalAlignment="Right" VerticalAlignment="Top">
+                                                <materialDesign:PackIcon.Style>
+                                                    <Style TargetType="materialDesign:PackIcon">
+                                                        <Setter Property="Foreground" Value="#506975"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Card3}" Value="True">
+                                                                <Setter Property="Foreground" Value="{DynamicResource PmPrimaryBrush}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </materialDesign:PackIcon.Style>
+                                            </materialDesign:PackIcon>
+                                        </Grid>
+
+                                        <Grid Grid.Row="1" Margin="0,10,0,0">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="*" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+
+                                            <StackPanel Grid.Row="0" Margin="0,0,0,12">
+                                                <TextBlock Text="Динамика" Margin="0,0,0,6" FontSize="16" FontWeight="Bold" Foreground="White"/>
+                                                <TextBlock Text="Визуализация исторических трендов и сезонных колебаний показателей." FontSize="12" Foreground="#FF9CA3AF" TextWrapping="Wrap"/>
+                                            </StackPanel>
+
+                                            <Border Grid.Row="2" BorderThickness="0,1,0,0" BorderBrush="#14FFFFFF" Padding="0,12,0,0">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Border Style="{StaticResource PmTag}">
+                                                        <TextBlock Text="Тренды" Foreground="#FF9CA3AF" FontSize="11"/>
+                                                    </Border>
+                                                    <Border Style="{StaticResource PmTag}">
+                                                        <TextBlock Text="История" Foreground="#FF9CA3AF" FontSize="11"/>
+                                                    </Border>
+                                                </StackPanel>
+                                            </Border>
+                                        </Grid>
+                                    </Grid>
+                                </Border>
+
+                                <Border x:Name="Card4" Style="{StaticResource GlassCardStyle}" Cursor="Hand" MouseLeftButtonUp="Card4_Click">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+
+                                        <Grid Grid.Row="0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <Border>
+                                                <Border.Style>
+                                                    <Style TargetType="Border" BasedOn="{StaticResource CardIconWrapper}">
+                                                        <Setter Property="BorderBrush" Value="#2206B6D4"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Card4}" Value="True">
+                                                                <Setter Property="BorderBrush" Value="#7DD3FC"/>
+                                                                <Setter Property="Effect" Value="{DynamicResource PmGlowPrimarySoft}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Border.Style>
+                                                <materialDesign:PackIcon Kind="Compare" Width="20" Height="20" Foreground="#06B6D4" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+
+                                            <materialDesign:PackIcon Grid.Column="1" Kind="OpenInNew" Width="18" Height="18" HorizontalAlignment="Right" VerticalAlignment="Top">
+                                                <materialDesign:PackIcon.Style>
+                                                    <Style TargetType="materialDesign:PackIcon">
+                                                        <Setter Property="Foreground" Value="#506975"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Card4}" Value="True">
+                                                                <Setter Property="Foreground" Value="{DynamicResource PmPrimaryBrush}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </materialDesign:PackIcon.Style>
+                                            </materialDesign:PackIcon>
+                                        </Grid>
+
+                                        <Grid Grid.Row="1" Margin="0,10,0,0">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="*" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+
+                                            <StackPanel Grid.Row="0" Margin="0,0,0,12">
+                                                <TextBlock Text="Сравнение с нормативами" Margin="0,0,0,6" FontSize="16" FontWeight="Bold" Foreground="White"/>
+                                                <TextBlock Text="Бенчмаркинг текущих результатов относительно отраслевых стандартов." FontSize="12" Foreground="#FF9CA3AF" TextWrapping="Wrap"/>
+                                            </StackPanel>
+
+                                            <Border Grid.Row="2" BorderThickness="0,1,0,0" BorderBrush="#14FFFFFF" Padding="0,12,0,0">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Border Style="{StaticResource PmTag}">
+                                                        <TextBlock Text="Нормы" Foreground="#FF9CA3AF" FontSize="11"/>
+                                                    </Border>
+                                                    <Border Style="{StaticResource PmTag}">
+                                                        <TextBlock Text="Отклонения" Foreground="#FF9CA3AF" FontSize="11"/>
+                                                    </Border>
+                                                </StackPanel>
+                                            </Border>
+                                        </Grid>
+                                    </Grid>
+                                </Border>
+
+                                <Border x:Name="Card5" Style="{StaticResource GlassCardStyle}" Cursor="Hand" MouseLeftButtonUp="Card5_Click">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+
+                                        <Grid Grid.Row="0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <Border>
+                                                <Border.Style>
+                                                    <Style TargetType="Border" BasedOn="{StaticResource CardIconWrapper}">
+                                                        <Setter Property="BorderBrush" Value="#2210B981"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Card5}" Value="True">
+                                                                <Setter Property="BorderBrush" Value="#34D399"/>
+                                                                <Setter Property="Effect" Value="{DynamicResource PmGlowPrimarySoft}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Border.Style>
+                                                <materialDesign:PackIcon Kind="ShieldCheckOutline" Width="20" Height="20" Foreground="#10B981" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+
+                                            <materialDesign:PackIcon Grid.Column="1" Kind="OpenInNew" Width="18" Height="18" HorizontalAlignment="Right" VerticalAlignment="Top">
+                                                <materialDesign:PackIcon.Style>
+                                                    <Style TargetType="materialDesign:PackIcon">
+                                                        <Setter Property="Foreground" Value="#506975"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Card5}" Value="True">
+                                                                <Setter Property="Foreground" Value="{DynamicResource PmPrimaryBrush}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </materialDesign:PackIcon.Style>
+                                            </materialDesign:PackIcon>
+                                        </Grid>
+
+                                        <Grid Grid.Row="1" Margin="0,10,0,0">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="*" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+
+                                            <StackPanel Grid.Row="0" Margin="0,0,0,12">
+                                                <TextBlock Text="Итоговая оценка" Margin="0,0,0,6" FontSize="16" FontWeight="Bold" Foreground="White"/>
+                                                <TextBlock Text="Скоринг финансового состояния." FontSize="12" Foreground="#FF9CA3AF" TextWrapping="Wrap"/>
+                                            </StackPanel>
+
+                                            <Border Grid.Row="2" BorderThickness="0,1,0,0" BorderBrush="#14FFFFFF" Padding="0,12,0,0">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Border Style="{StaticResource PmTag}">
+                                                        <TextBlock Text="Рейтинг" Foreground="#FF9CA3AF" FontSize="11"/>
+                                                    </Border>
+                                                    <Border Style="{StaticResource PmTag}">
+                                                        <TextBlock Text="Скоринг" Foreground="#FF9CA3AF" FontSize="11"/>
+                                                    </Border>
+                                                </StackPanel>
+                                            </Border>
+                                        </Grid>
+                                    </Grid>
+                                </Border>
+
+                                <Border x:Name="Card6" Style="{StaticResource GlassCardStyle}" Cursor="Hand" MouseLeftButtonUp="Card6_Click">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+
+                                        <Grid Grid.Row="0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <Border>
+                                                <Border.Style>
+                                                    <Style TargetType="Border" BasedOn="{StaticResource CardIconWrapper}">
+                                                        <Setter Property="BorderBrush" Value="#22EC4899"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Card6}" Value="True">
+                                                                <Setter Property="BorderBrush" Value="#FB7185"/>
+                                                                <Setter Property="Effect" Value="{DynamicResource PmGlowPrimarySoft}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Border.Style>
+                                                <materialDesign:PackIcon Kind="Brain" Width="20" Height="20" Foreground="#EC4899" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+
+                                            <materialDesign:PackIcon Grid.Column="1" Kind="OpenInNew" Width="18" Height="18" HorizontalAlignment="Right" VerticalAlignment="Top">
+                                                <materialDesign:PackIcon.Style>
+                                                    <Style TargetType="materialDesign:PackIcon">
+                                                        <Setter Property="Foreground" Value="#506975"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Card6}" Value="True">
+                                                                <Setter Property="Foreground" Value="{DynamicResource PmPrimaryBrush}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </materialDesign:PackIcon.Style>
+                                            </materialDesign:PackIcon>
+                                        </Grid>
+
+                                        <Grid Grid.Row="1" Margin="0,10,0,0">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="*" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+
+                                            <StackPanel Grid.Row="0" Margin="0,0,0,12">
+                                                <TextBlock Text="Прогнозирование" Margin="0,0,0,6" FontSize="16" FontWeight="Bold" Foreground="White"/>
+                                                <TextBlock Text="AI-моделирование будущих финансовых потоков и рисков." FontSize="12" Foreground="#FF9CA3AF" TextWrapping="Wrap"/>
+                                            </StackPanel>
+
+                                            <Border Grid.Row="2" BorderThickness="0,1,0,0" BorderBrush="#14FFFFFF" Padding="0,12,0,0">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Border Style="{StaticResource PmTag}">
+                                                        <TextBlock Text="AI" Foreground="#FF9CA3AF" FontSize="11"/>
+                                                    </Border>
+                                                    <Border Style="{StaticResource PmTag}">
+                                                        <TextBlock Text="ML" Foreground="#FF9CA3AF" FontSize="11"/>
+                                                    </Border>
+                                                </StackPanel>
+                                            </Border>
+                                        </Grid>
+                                    </Grid>
+                                </Border>
+                            </UniformGrid>
+                        </StackPanel>
+
+                        <Border Height="22" Background="Transparent"/>
+                        <Border Height="22" Background="Transparent"/>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- Frame for page navigation. Hidden by default -->
+                    <Frame x:Name="ContentFrame" Grid.Column="1" NavigationUIVisibility="Hidden" Visibility="Collapsed" />
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

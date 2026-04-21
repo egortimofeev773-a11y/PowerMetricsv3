@@ -1,0 +1,420 @@
+﻿<Page x:Class="PowerMetricsv3.Views.FAQPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="clr-namespace:PowerMetricsv3.Views"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      mc:Ignorable="d"
+      d:DesignHeight="900" d:DesignWidth="1280"
+      Title="FAQPage">
+
+    <Grid>
+        <!-- Background (keep consistent with app) -->
+        <Rectangle>
+            <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#FF0F0E1A" Offset="0"/>
+                    <GradientStop Color="#FF151225" Offset="0.55"/>
+                    <GradientStop Color="#FF0F0E1A" Offset="1"/>
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+
+        <Ellipse Width="700" Height="320" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-200,-160,0,0" Opacity="0.14" IsHitTestVisible="False">
+            <Ellipse.Fill>
+                <SolidColorBrush Color="#590DF2" />
+            </Ellipse.Fill>
+            <Ellipse.Effect>
+                <BlurEffect Radius="80" />
+            </Ellipse.Effect>
+        </Ellipse>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid>
+                <StackPanel Margin="28,28,28,48" Orientation="Vertical">
+
+                    <!-- Brand + title -->
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,4,0,18">
+                        <Border Width="36" Height="36" CornerRadius="10" Background="#FF590DF2" VerticalAlignment="Center">
+                            <materialDesign:PackIcon Kind="ChartBoxOutline" Foreground="White" Width="18" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock Text="PowerMetrics" FontWeight="SemiBold" Foreground="#D1D5DB" Margin="10,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <TextBlock Text="Справка" Style="{StaticResource PmTitleH1}" Margin="0,4,0,6" />
+                    <TextBlock Text="Добро пожаловать в центр поддержки PowerMetrics. Здесь вы найдёте подробные инструкции по работе с аналитическими инструментами и отчётностью." Style="{StaticResource PmSubtitle}" TextWrapping="Wrap" Margin="0,0,0,18" />
+
+                    <!-- Search (short) -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,18">
+                        <Border Background="#0F0E1A" CornerRadius="8" Padding="10" Height="40" VerticalAlignment="Center" Width="520">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition />
+                                </Grid.ColumnDefinitions>
+                                <materialDesign:PackIcon Kind="Magnify" Width="18" Height="18" Foreground="#6B6B7B" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Hero intro card (single column) -->
+                    <!-- Hero intro card (highlighted) -->
+                    <Border Style="{StaticResource GlassPanelStyle}" CornerRadius="16" Padding="48" Margin="0,0,0,18" BorderBrush="{DynamicResource PmPrimaryBrush}" BorderThickness="0.6" Effect="{DynamicResource PmGlowPrimarySoft}">
+                        <StackPanel>
+                            <Border BorderBrush="{DynamicResource PmPrimaryBrush}" BorderThickness="1" Background="#001A1B2E" CornerRadius="12" Padding="6,4" HorizontalAlignment="Left" Effect="{DynamicResource PmGlowPrimarySoft}">
+                                <TextBlock Text="Введение" Foreground="{DynamicResource PmPrimaryBrush}" FontSize="12" FontWeight="SemiBold" />
+                            </Border>
+
+                            <TextBlock Text="Начало работы" Style="{StaticResource PmSectionHeader}" Margin="0,12,0,6" FontSize="24" />
+                            <TextBlock TextWrapping="Wrap" Foreground="#D1D5DB" FontSize="16" LineHeight="24">
+                                PowerMetrics — это корпоративная платформа для непрерывного мониторинга и аналитики финансового состояния предприятия. Приложение автоматически собирает и нормализует данные из множества источников: бухгалтерских систем, банковских выписок, CRM и внутренних учётных баз. Наша система сопоставляет проводки, агрегирует показатели и строит сквозные KPI, позволяя менеджерам и аналитикам быстро получать прозрачную картину финансового здоровья компании.
+
+                                Платформа поддерживает обработку данных в режиме, близком к реальному времени, гибкие формулы метрик, настраиваемые окна агрегации и удобные шаблоны отчётов (PDF, Excel, CSV). Для продвинутого анализа доступны инструменты обнаружения аномалий и прогнозирования на основе моделей машинного обучения.
+
+                                PowerMetrics предназначен для разных ролей: бизнес-пользователи получают настраиваемые дашборды и автоматическую отправку отчётов, аналитики — управляемую среду для исследований и создания моделей, а администраторы — централизованный контроль доступа, аудит действий и безопасные интеграции через API.
+
+                                В этом разделе представлены пошаговые руководства по подключению источников данных, созданию пользовательских метрик, настройке оповещений и экспорту отчётов, а также рекомендации по использованию ключевых финансовых индикаторов для принятия решений.
+                            </TextBlock>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,18,0,0" VerticalAlignment="Center" HorizontalAlignment="Left">
+                                <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                    <TextBlock Text="24/7" Foreground="White" FontWeight="Bold">
+                                        <TextBlock.Effect>
+                                            <DropShadowEffect Color="#8B5CF6" BlurRadius="10" ShadowDepth="0" Opacity="0.9" />
+                                        </TextBlock.Effect>
+                                    </TextBlock>
+                                    <TextBlock Text="доступность" Foreground="#9CA3AF" FontSize="12" />
+                                </StackPanel>
+
+                                <Border Width="1" Background="#2E2839" Margin="20,0" Height="36" VerticalAlignment="Center" />
+
+                                <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                    <TextBlock Text="150+" Foreground="White" FontWeight="Bold">
+                                        <TextBlock.Effect>
+                                            <DropShadowEffect Color="#8B5CF6" BlurRadius="10" ShadowDepth="0" Opacity="0.9" />
+                                        </TextBlock.Effect>
+                                    </TextBlock>
+                                    <TextBlock Text="инструкций" Foreground="#9CA3AF" FontSize="12" />
+                                </StackPanel>
+
+                                <Border Width="1" Background="#2E2839" Margin="20,0" Height="36" VerticalAlignment="Center" />
+
+                                <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                    <TextBlock Text="4.9" Foreground="White" FontWeight="Bold">
+                                        <TextBlock.Effect>
+                                            <DropShadowEffect Color="#8B5CF6" BlurRadius="10" ShadowDepth="0" Opacity="0.9" />
+                                        </TextBlock.Effect>
+                                    </TextBlock>
+                                    <TextBlock Text="рейтинг ux" Foreground="#9CA3AF" FontSize="12" />
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Main sections header -->
+                    <TextBlock Text="Основные разделы" Style="{StaticResource PmSectionHeader}" Margin="0,6,0,8" />
+                    <!-- Subtitle + navigation arrows in one row -->
+                    <Grid Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.ColumnSpan="2" Text="Изучите ключевые компоненты нашей аналитической платформы" Style="{StaticResource PmSubtitle}" VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <Button x:Name="BtnPrev" Click="PrevPage_Click" Width="36" Height="36" Margin="0,0,8,0" Cursor="Hand" Background="#141A1B2E" BorderBrush="#2E2839" BorderThickness="1">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="B" CornerRadius="18" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="B" Property="Effect" Value="{DynamicResource PmGlowPrimarySoft}" />
+                                            </Trigger>
+                                            <Trigger Property="IsPressed" Value="True">
+                                                <Setter TargetName="B" Property="Opacity" Value="0.9" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                                <materialDesign:PackIcon Kind="ChevronLeft" Width="18" Height="18" Foreground="#D1D5DB" />
+                            </Button>
+
+                            <Button x:Name="BtnNext" Click="NextPage_Click" Width="36" Height="36" Cursor="Hand" Background="#141A1B2E" BorderBrush="#2E2839" BorderThickness="1">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="B2" CornerRadius="18" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="B2" Property="Effect" Value="{DynamicResource PmGlowPrimarySoft}" />
+                                            </Trigger>
+                                            <Trigger Property="IsPressed" Value="True">
+                                                <Setter TargetName="B2" Property="Opacity" Value="0.9" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                                <materialDesign:PackIcon Kind="ChevronRight" Width="18" Height="18" Foreground="#D1D5DB" />
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Sections card carousel -->
+                    <Grid x:Name="CardsViewport" ClipToBounds="True" Margin="0,0,0,24">
+                        <!-- Page 1 -->
+                        <UniformGrid x:Name="CardsPage1" Columns="3">
+                            <UniformGrid.RenderTransform>
+                                <TranslateTransform x:Name="Page1Translate" X="0" />
+                            </UniformGrid.RenderTransform>
+                            <Border Style="{StaticResource GlassCardStyle}" Background="#B31E1B2E" BorderBrush="{DynamicResource PmPrimaryBrush}" BorderThickness="1" Padding="20" Margin="10" Cursor="Hand" Effect="{DynamicResource PmGlowPrimarySoft}">
+                                <Border.RenderTransform>
+                                    <TransformGroup>
+                                        <ScaleTransform ScaleX="1" ScaleY="1" />
+                                        <TranslateTransform X="0" Y="0" />
+                                    </TransformGroup>
+                                </Border.RenderTransform>
+                                <StackPanel>
+                                    <Border Style="{StaticResource CardIconWrapper}" BorderBrush="#33590DF2" HorizontalAlignment="Left">
+                                        <materialDesign:PackIcon Kind="ChartLine" Width="20" Height="20" Foreground="{DynamicResource PmPrimaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
+                                    <TextBlock Text="Индикаторы" FontWeight="Bold" Foreground="White" Margin="0,12,0,6" />
+                                    <TextBlock Style="{StaticResource PmCardText}" Text="Методология расчёта KPI, настройка порогов оповещений и визуализация ключевых показателей." TextWrapping="Wrap" />
+                                    <StackPanel Margin="0,10,0,0">
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                            <materialDesign:PackIcon Kind="CheckCircle" Width="14" Height="14" Foreground="{DynamicResource PmPrimaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                            <TextBlock Text="Финансовые коэффициенты" Foreground="#9CA3AF" FontSize="12" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <materialDesign:PackIcon Kind="CheckCircle" Width="14" Height="14" Foreground="{DynamicResource PmPrimaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                            <TextBlock Text="Операционная эффективность" Foreground="#9CA3AF" FontSize="12" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <TextBlock Text="Подробнее →" Foreground="{DynamicResource PmPrimaryBrush}" FontSize="12" Margin="0,12,0,0" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource GlassCardStyle}" Background="#B31E1B2E" BorderBrush="{DynamicResource PmPrimaryBrush}" BorderThickness="1" Padding="20" Margin="10" Cursor="Hand" Effect="{DynamicResource PmGlowPrimarySoft}">
+                                <Border.RenderTransform>
+                                    <TransformGroup>
+                                        <ScaleTransform ScaleX="1" ScaleY="1" />
+                                        <TranslateTransform X="0" Y="0" />
+                                    </TransformGroup>
+                                </Border.RenderTransform>
+                                <StackPanel>
+                                    <Border Style="{StaticResource CardIconWrapper}" BorderBrush="#333B82F6" HorizontalAlignment="Left">
+                                        <materialDesign:PackIcon Kind="FileDocumentBoxMultiple" Width="20" Height="20" Foreground="#3B82F6" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
+                                    <TextBlock Text="Отчётность" FontWeight="Bold" Foreground="White" Margin="0,12,0,6" />
+                                    <TextBlock Style="{StaticResource PmCardText}" Text="Создание кастомных отчётов, экспорт в PDF/Excel и распределение прав доступа." TextWrapping="Wrap" />
+                                    <StackPanel Margin="0,10,0,0">
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                            <materialDesign:PackIcon Kind="CheckCircle" Width="14" Height="14" Foreground="#3B82F6" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                            <TextBlock Text="Шаблоны финансовых отчётов" Foreground="#9CA3AF" FontSize="12" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <materialDesign:PackIcon Kind="CheckCircle" Width="14" Height="14" Foreground="#3B82F6" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                            <TextBlock Text="Автоматическая рассылка" Foreground="#9CA3AF" FontSize="12" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <TextBlock Text="Подробнее →" Foreground="{DynamicResource PmPrimaryBrush}" FontSize="12" Margin="0,12,0,0" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource GlassCardStyle}" Background="#B31E1B2E" BorderBrush="{DynamicResource PmPrimaryBrush}" BorderThickness="1" Padding="20" Margin="10" Cursor="Hand" Effect="{DynamicResource PmGlowPrimarySoft}">
+                                <Border.RenderTransform>
+                                    <TransformGroup>
+                                        <ScaleTransform ScaleX="1" ScaleY="1" />
+                                        <TranslateTransform X="0" Y="0" />
+                                    </TransformGroup>
+                                </Border.RenderTransform>
+                                <StackPanel>
+                                    <Border Style="{StaticResource CardIconWrapper}" BorderBrush="#3310B981" HorizontalAlignment="Left">
+                                        <materialDesign:PackIcon Kind="TrendingUp" Width="20" Height="20" Foreground="#10B981" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
+                                    <TextBlock Text="Динамика" FontWeight="Bold" Foreground="White" Margin="0,12,0,6" />
+                                    <TextBlock Style="{StaticResource PmCardText}" Text="Анализ временных рядов и обнаружение аномалий, прогнозирование при помощи ML." TextWrapping="Wrap" />
+                                    <StackPanel Margin="0,10,0,0">
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                            <materialDesign:PackIcon Kind="CheckCircle" Width="14" Height="14" Foreground="#10B981" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                            <TextBlock Text="Анализ трендов" Foreground="#9CA3AF" FontSize="12" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <materialDesign:PackIcon Kind="CheckCircle" Width="14" Height="14" Foreground="#10B981" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                            <TextBlock Text="Обнаружение аномалий" Foreground="#9CA3AF" FontSize="12" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <TextBlock Text="Подробнее →" Foreground="{DynamicResource PmPrimaryBrush}" FontSize="12" Margin="0,12,0,0" />
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+
+                        <!-- Page 2 -->
+                        <UniformGrid x:Name="CardsPage2" Columns="3" Opacity="0" IsHitTestVisible="False">
+                            <UniformGrid.RenderTransform>
+                                <TranslateTransform x:Name="Page2Translate" X="0" />
+                            </UniformGrid.RenderTransform>
+                            <Border Style="{StaticResource GlassCardStyle}" Background="#B31E1B2E" BorderBrush="{DynamicResource PmPrimaryBrush}" BorderThickness="1" Padding="20" Margin="10" Cursor="Hand" Effect="{DynamicResource PmGlowPrimarySoft}">
+                                <Border.RenderTransform>
+                                    <TransformGroup>
+                                        <ScaleTransform ScaleX="1" ScaleY="1" />
+                                        <TranslateTransform X="0" Y="0" />
+                                    </TransformGroup>
+                                </Border.RenderTransform>
+                                <StackPanel>
+                                    <Border Style="{StaticResource CardIconWrapper}" BorderBrush="#33F59E0B" HorizontalAlignment="Left">
+                                        <materialDesign:PackIcon Kind="Finance" Width="20" Height="20" Foreground="#F59E0B" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
+                                    <TextBlock Text="Прогнозирование" FontWeight="Bold" Foreground="White" Margin="0,12,0,6" />
+                                    <TextBlock Style="{StaticResource PmCardText}" Text="Построение финансовых прогнозов на основе исторических данных и моделей машинного обучения." TextWrapping="Wrap" />
+                                    <StackPanel Margin="0,10,0,0">
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                            <materialDesign:PackIcon Kind="CheckCircle" Width="14" Height="14" Foreground="#F59E0B" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                            <TextBlock Text="Модели временных рядов" Foreground="#9CA3AF" FontSize="12" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <materialDesign:PackIcon Kind="CheckCircle" Width="14" Height="14" Foreground="#F59E0B" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                            <TextBlock Text="Сценарное планирование" Foreground="#9CA3AF" FontSize="12" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <TextBlock Text="Подробнее →" Foreground="{DynamicResource PmPrimaryBrush}" FontSize="12" Margin="0,12,0,0" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource GlassCardStyle}" Background="#B31E1B2E" BorderBrush="{DynamicResource PmPrimaryBrush}" BorderThickness="1" Padding="20" Margin="10" Cursor="Hand" Effect="{DynamicResource PmGlowPrimarySoft}">
+                                <Border.RenderTransform>
+                                    <TransformGroup>
+                                        <ScaleTransform ScaleX="1" ScaleY="1" />
+                                        <TranslateTransform X="0" Y="0" />
+                                    </TransformGroup>
+                                </Border.RenderTransform>
+                                <StackPanel>
+                                    <Border Style="{StaticResource CardIconWrapper}" BorderBrush="#33F43F5E" HorizontalAlignment="Left">
+                                        <materialDesign:PackIcon Kind="ScaleBalance" Width="20" Height="20" Foreground="#F43F5E" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
+                                    <TextBlock Text="Сравнение" FontWeight="Bold" Foreground="White" Margin="0,12,0,6" />
+                                    <TextBlock Style="{StaticResource PmCardText}" Text="Сравнительный анализ показателей по периодам, филиалам и подразделениям компании." TextWrapping="Wrap" />
+                                    <StackPanel Margin="0,10,0,0">
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                            <materialDesign:PackIcon Kind="CheckCircle" Width="14" Height="14" Foreground="#F43F5E" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                            <TextBlock Text="Бенчмаркинг подразделений" Foreground="#9CA3AF" FontSize="12" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <materialDesign:PackIcon Kind="CheckCircle" Width="14" Height="14" Foreground="#F43F5E" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                            <TextBlock Text="Периодная аналитика" Foreground="#9CA3AF" FontSize="12" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <TextBlock Text="Подробнее →" Foreground="{DynamicResource PmPrimaryBrush}" FontSize="12" Margin="0,12,0,0" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource GlassCardStyle}" Background="#B31E1B2E" BorderBrush="{DynamicResource PmPrimaryBrush}" BorderThickness="1" Padding="20" Margin="10" Cursor="Hand" Effect="{DynamicResource PmGlowPrimarySoft}">
+                                <Border.RenderTransform>
+                                    <TransformGroup>
+                                        <ScaleTransform ScaleX="1" ScaleY="1" />
+                                        <TranslateTransform X="0" Y="0" />
+                                    </TransformGroup>
+                                </Border.RenderTransform>
+                                <StackPanel>
+                                    <Border Style="{StaticResource CardIconWrapper}" BorderBrush="#3306B6D4" HorizontalAlignment="Left">
+                                        <materialDesign:PackIcon Kind="ViewDashboard" Width="20" Height="20" Foreground="#06B6D4" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
+                                    <TextBlock Text="Обзор" FontWeight="Bold" Foreground="White" Margin="0,12,0,6" />
+                                    <TextBlock Style="{StaticResource PmCardText}" Text="Сводная панель с ключевыми метриками и общей картиной финансового состояния предприятия." TextWrapping="Wrap" />
+                                    <StackPanel Margin="0,10,0,0">
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                            <materialDesign:PackIcon Kind="CheckCircle" Width="14" Height="14" Foreground="#06B6D4" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                            <TextBlock Text="Ключевые метрики" Foreground="#9CA3AF" FontSize="12" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <materialDesign:PackIcon Kind="CheckCircle" Width="14" Height="14" Foreground="#06B6D4" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                            <TextBlock Text="Сводные дашборды" Foreground="#9CA3AF" FontSize="12" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <TextBlock Text="Подробнее →" Foreground="{DynamicResource PmPrimaryBrush}" FontSize="12" Margin="0,12,0,0" />
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+                    </Grid>
+
+                    <!-- FAQ section -->
+                    <TextBlock Text="Часто задаваемые вопросы" Style="{StaticResource PmSectionHeader}" Margin="0,12,0,6" />
+                    <TextBlock Text="Быстрые ответы на самые популярные вопросы пользователей" Style="{StaticResource PmSubtitle}" Margin="0,0,0,16" />
+
+                    <UniformGrid Columns="4" Margin="0,0,0,24">
+                        <Border Style="{StaticResource GlassCardStyle}" Background="#B31E1B2E" BorderBrush="{DynamicResource PmPrimaryBrush}" BorderThickness="1" Effect="{DynamicResource PmGlowPrimarySoft}">
+                            <StackPanel>
+                                <TextBlock Text="01. Как часто обновляются данные?" FontWeight="Bold" Foreground="White" />
+                                <TextBlock Text="Данные синхронизируются каждые 15 минут и доступны в режиме реального времени для авторизованных пользователей." Foreground="#B7B3C5" FontSize="12" Margin="0,8,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource GlassCardStyle}" Background="#B31E1B2E" BorderBrush="{DynamicResource PmPrimaryBrush}" BorderThickness="1" Effect="{DynamicResource PmGlowPrimarySoft}">
+                            <StackPanel>
+                                <TextBlock Text="02. Уведомления в Telegram?" FontWeight="Bold" Foreground="White" />
+                                <TextBlock Text="Да, в разделе настроек вы можете подключить интеграцию с Telegram для получения уведомлений о критических метриках." Foreground="#B7B3C5" FontSize="12" Margin="0,8,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource GlassCardStyle}" Background="#B31E1B2E" BorderBrush="{DynamicResource PmPrimaryBrush}" BorderThickness="1" Effect="{DynamicResource PmGlowPrimarySoft}">
+                            <StackPanel>
+                                <TextBlock Text="03. Форматы экспорта?" FontWeight="Bold" Foreground="White" />
+                                <TextBlock Text="Система поддерживает экспорт в Excel, PDF, CSV и подготовленные банковские форматы." Foreground="#B7B3C5" FontSize="12" Margin="0,8,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource GlassCardStyle}" Background="#B31E1B2E" BorderBrush="{DynamicResource PmPrimaryBrush}" BorderThickness="1" Effect="{DynamicResource PmGlowPrimarySoft}">
+                            <StackPanel>
+                                <TextBlock Text="04. Как создать формулу метрики?" FontWeight="Bold" Foreground="White" />
+                                <TextBlock Text="Используйте «Конструктор формул» в разделе Индикаторы. Поддерживаются арифметические операции и встроенные агрегаты." Foreground="#B7B3C5" FontSize="12" Margin="0,8,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource GlassCardStyle}" Background="#B31E1B2E" BorderBrush="{DynamicResource PmPrimaryBrush}" BorderThickness="1" Effect="{DynamicResource PmGlowPrimarySoft}">
+                            <StackPanel>
+                                <TextBlock Text="05. Как подключить источник данных?" FontWeight="Bold" Foreground="White" />
+                                <TextBlock Text="Перейдите в раздел «Интеграции», выберите тип источника и следуйте пошаговому мастеру подключения." Foreground="#B7B3C5" FontSize="12" Margin="0,8,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource GlassCardStyle}" Background="#B31E1B2E" BorderBrush="{DynamicResource PmPrimaryBrush}" BorderThickness="1" Effect="{DynamicResource PmGlowPrimarySoft}">
+                            <StackPanel>
+                                <TextBlock Text="06. Есть ли лимит пользователей?" FontWeight="Bold" Foreground="White" />
+                                <TextBlock Text="Количество пользователей зависит от тарифного плана. Корпоративная лицензия поддерживает неограниченное число аккаунтов." Foreground="#B7B3C5" FontSize="12" Margin="0,8,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource GlassCardStyle}" Background="#B31E1B2E" BorderBrush="{DynamicResource PmPrimaryBrush}" BorderThickness="1" Effect="{DynamicResource PmGlowPrimarySoft}">
+                            <StackPanel>
+                                <TextBlock Text="07. Автоматический экспорт отчётов?" FontWeight="Bold" Foreground="White" />
+                                <TextBlock Text="Настройте расписание в разделе «Отчётность» — система автоматически сгенерирует и отправит отчёт на указанную почту." Foreground="#B7B3C5" FontSize="12" Margin="0,8,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource GlassCardStyle}" Background="#B31E1B2E" BorderBrush="{DynamicResource PmPrimaryBrush}" BorderThickness="1" Effect="{DynamicResource PmGlowPrimarySoft}">
+                            <StackPanel>
+                                <TextBlock Text="08. Многофилиальная структура?" FontWeight="Bold" Foreground="White" />
+                                <TextBlock Text="Да, платформа поддерживает иерархию филиалов и подразделений с независимыми дашбордами и консолидированной отчётностью." Foreground="#B7B3C5" FontSize="12" Margin="0,8,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+
+                    <Border Background="#141424" CornerRadius="16" BorderBrush="#2E2839" BorderThickness="1" Padding="80,28" Margin="0,12,0,32" HorizontalAlignment="Center">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="PowerMetrics Core" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource PmPrimaryBrush}" HorizontalAlignment="Center" />
+                            <TextBlock Text="v1.0.0-production" Foreground="#9CA3AF" FontSize="13" HorizontalAlignment="Center" Margin="0,8,0,0" FontFamily="Consolas" />
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                                <materialDesign:PackIcon Kind="SchoolOutline" Width="16" Height="16" Foreground="#6B6B7B" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                <TextBlock Text="STUDENT PROJECT" Foreground="#6B6B7B" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Page>
